@@ -2,6 +2,22 @@
   "name": "coding-platform",
   "version": "1.0.0",
   "private": true,
+  "description": "Online coding assessment platform built with Next.js, using Judge0 for code execution.",
+  "homepage": "https://github.com/chrisgeorge-botangelos/coding-platform-production#readme",
+  "bugs": {
+    "url": "https://github.com/chrisgeorge-botangelos/coding-platform-production/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisgeorge-botangelos/coding-platform-production.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "next.config.js",
+  "directories": {
+    "test": "tests"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
