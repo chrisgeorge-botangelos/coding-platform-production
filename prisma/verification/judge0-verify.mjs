@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Judge0 verifier for problem specs.
 //
-// Usage: node .tmp-scripts/j0.mjs <spec.json> [--verbose] [--sync] [--async]
+// Usage: node prisma/verification/judge0-verify.mjs <spec.json> [--verbose] [--sync] [--async]
 //
 // Transport: this Judge0 instance's async worker pool can be down (GET /workers
 // showing available:0 while submissions pile up "In Queue"). The verifier
@@ -23,10 +23,20 @@
 // Exits 0 only when every reference solution passes every case AND every wrong
 // solution is rejected by at least `mustFailAtLeast` cases.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
-const URL_BASE = process.env.JUDGE0_URL || "http://65.0.29.135:2358";
-const TOKEN = process.env.JUDGE0_TOKEN || "d78b2194ec0b3adb43730c62c75dc2d7cf9529a36e2c59f6";
+// Judge0 host and token come from the environment, falling back to the project's
+// .env. There is deliberately no built-in default: a hardcoded host would
+// silently send jobs to a server nobody configured.
+if ((!process.env.JUDGE0_URL || !process.env.JUDGE0_TOKEN) && existsSync(".env")) {
+  process.loadEnvFile(".env");
+}
+const URL_BASE = (process.env.JUDGE0_URL || "").replace(/\/+$/, "");
+const TOKEN = process.env.JUDGE0_TOKEN || "";
+if (!URL_BASE || !TOKEN) {
+  console.error("JUDGE0_URL and JUDGE0_TOKEN must be set (in the environment or in .env).");
+  process.exit(2);
+}
 const SYNC_CONCURRENCY = Number(process.env.JUDGE0_SYNC_CONCURRENCY || 4);
 
 const STATUS = {

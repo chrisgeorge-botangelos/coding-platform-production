@@ -69,8 +69,8 @@ cp .env.example .env
 ```
 
 Required values:
-- `JUDGE0_URL` — Your Judge0 server (default: `http://65.0.29.135:2358`)
-- `JUDGE0_TOKEN` — Auth token from `secret.txt`
+- `JUDGE0_URL` — Your Judge0 server, e.g. `http://YOUR_JUDGE0_IP:2358`
+- `JUDGE0_TOKEN` — The `AUTHN_TOKEN` value from that server's `judge0.conf`
 - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — From [Google Cloud Console](https://console.cloud.google.com/apis/credentials)
 - `NEXTAUTH_SECRET` — Generate with `openssl rand -base64 32`
 - `NEXTAUTH_URL` — `http://localhost:3000`
