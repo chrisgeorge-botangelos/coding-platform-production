@@ -14,8 +14,7 @@
     "jsx": "preserve",
     "incremental": true,
     "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"] },
-    "baseUrl": "."
+    "paths": { "@/*": ["./src/*"] }
   },
   "ts-node": {
     "compilerOptions": { "module": "commonjs", "moduleResolution": "node" }
